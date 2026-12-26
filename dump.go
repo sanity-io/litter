@@ -33,6 +33,7 @@ type DumperRaw interface {
 // Options represents configuration options for litter
 type Options struct {
 	Compact           bool
+	IndentWidth       int
 	StripPackageNames bool
 	HidePrivateFields bool
 	HideZeroValues    bool
@@ -85,7 +86,11 @@ func (s *dumpState) writeString(str string) {
 
 func (s *dumpState) indent() {
 	if !s.config.Compact {
-		s.write(bytes.Repeat([]byte("  "), s.depth))
+		width := s.config.IndentWidth
+		if width <= 0 {
+			width = 2
+		}
+		s.write(bytes.Repeat([]byte(" "), width*s.depth))
 	}
 }
 

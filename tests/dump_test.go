@@ -170,6 +170,17 @@ func TestSdump_nilIntefacesInStructs(t *testing.T) {
 	})
 }
 
+func TestSdump_indentWidth(t *testing.T) {
+	value := [][]int{{1}}
+	opts := litter.Options{}
+	assert.Equal(t, "[][]int{\n  []int{\n    1,\n  },\n}", opts.Sdump(value))
+
+	opts.IndentWidth = 4
+	assert.Equal(t, "[][]int{\n    []int{\n        1,\n    },\n}", opts.Sdump(value))
+	opts.Compact = true
+	assert.Equal(t, "[][]int{[]int{1}}", opts.Sdump(value))
+}
+
 func TestSdump_config(t *testing.T) {
 	type options struct {
 		Compact           bool
